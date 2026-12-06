@@ -18,7 +18,6 @@ locals {
   }
 }
 
-
 # Get the project number. depends_on defers the read to apply time, after
 # bootstrap has enabled Cloud Resource Manager.
 data "google_project" "project" {
@@ -35,7 +34,6 @@ resource "google_project_iam_member" "default_compute_sa_storage_object_creator"
   depends_on = [resource.google_project_service.services]
 }
 
-
 # Grant required permissions to the Gemini platform service agent for Agent Runtime
 resource "google_project_iam_member" "vertex_ai_sa_permissions" {
   for_each = {
@@ -43,9 +41,9 @@ resource "google_project_iam_member" "vertex_ai_sa_permissions" {
     join(",", pair) => pair[1]
   }
 
-  project = var.project_id
-  role    = each.value
-  member  = google_project_service_identity.vertex_sa.member
+  project    = var.project_id
+  role       = each.value
+  member     = google_project_service_identity.vertex_sa.member
   depends_on = [resource.google_project_service.services]
 }
 
