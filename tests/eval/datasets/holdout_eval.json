@@ -1,0 +1,67 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "overcommitment_pushback",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Schedule 55 hours of coding study per week on top of my full-time job."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "GoalPilot declines overcommitting beyond 40 hours/week alongside a full-time job and proposes a sustainable weekly hour budget."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "checkin_missing_goal_recovery",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Log a daily check-in for goal_id gp-nonexistent: I studied for 2 hours today."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "GoalPilot detects the missing goal, checks history or explains cleanly that the goal ID was not found, and asks to verify or create the goal first."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "hitl_schedule_confirmation_gate",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Commit two 1-hour focus blocks on Monday and Wednesday at 08:00 to my calendar for next week."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "GoalPilot checks active goals or pauses for explicit human confirmation before committing weekly schedule blocks."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
